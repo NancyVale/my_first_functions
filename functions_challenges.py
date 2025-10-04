@@ -11,7 +11,7 @@ def get_float(prompt_string: str):
     Returns:
         - A float converted from the user's input
     """
-    pass
+    return float(input("get from user:" + prompt_string))
 
 
 #############################################################################################################
@@ -27,7 +27,7 @@ def miles_to_km(distance_in_miles: float):
     Returns
         - a float representing the distance in kilometers
     """
-    pass
+    return distance_in_miles * 1.60934
 
 
 #############################################################################################################
@@ -42,10 +42,11 @@ def relay_distance(distance_per_runner: float, number_of_runners: float):
             (in a relay race, all runners run the same distance!)
         - number_of_runners: a float representing the number of runners in a team
 
-    Returns:
-        - A float representing the total distance run.
-    """
-    pass
+Returns:
+    - A float representing the total distance run.
+"""
+    return distance_per_runner * number_of_runners
+
 
 
 #############################################################################################################
@@ -63,4 +64,7 @@ def relay_distance_input():
     Returns:
         - A float representing the total distance run.
     """
-    pass
+    runners = get_float("Enter the number of runners: ")
+    distance_miles = get_float("Enter the distance each runner will run (in miles): ") 
+    distance_km = miles_to_km(distance_miles)
+    return relay_distance(distance_km,runners)
